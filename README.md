@@ -8,7 +8,7 @@ This repo is only HCCS's configuration. It pins make-it-so by commit, as a user 
 make-it-so.jsonc     the deployment: admins, the site, which paths the agent may edit, limits
 wrangler.jsonc       HCCS's Cloudflare settings only: account, route, mail sender, D1 and R2 names
 package.json         make-it-so, pinned by full commit SHA
-pnpm-workspace.yaml  the dependencies allowed to run install scripts
+pnpm-workspace.yaml  make-it-so's dependency versions (`mis lock`), and which may run install scripts
 ```
 
 Nothing here is a credential. The Cloudflare API token lives in an uncommitted `.envrc` (mode 600), and the Worker's secrets are set on the Worker.
@@ -35,7 +35,7 @@ Built and checked locally (`pnpm dev`, `pnpm mis deploy --dry-run`). Not yet dep
 4. Email Sending for `mis.hccs.dev`, so sign-in codes can go out.
 5. `pnpm mis deploy`, then `pnpm mis wr -- secret put SESSION_SECRET` (and `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`).
 
-Upgrading make-it-so is a one-line change to its SHA in `package.json`, then `pnpm install`.
+To upgrade make-it-so: change its SHA in `package.json`, `pnpm install`, then `pnpm exec mis lock` (pins its dependencies to make-it-so's own lockfile, as `overrides` in `pnpm-workspace.yaml`) and `pnpm install` again. Commit all three files. `mis deploy` refuses a dependency drift.
 
 [make-it-so]: https://github.com/runsascoded/make-it-so
 [deploying]: https://github.com/runsascoded/make-it-so#deploying

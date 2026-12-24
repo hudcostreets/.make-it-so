@@ -8,6 +8,6 @@
     "mis": "mis"
   },
   "dependencies": {
-    "make-it-so": "github:runsascoded/make-it-so#ca8b72d0e77b8b9ccf6d9404251dd35872bebdc7"
+    "make-it-so": "github:runsascoded/make-it-so#f2d2026a35fa6791a42493e75aca5c96c4c2ce4a"
   }
 }
