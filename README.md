@@ -1,0 +1,42 @@
+# hudcostreets/mis
+
+Hudson County Complete Streets' [make-it-so] deployment: members ask for changes to [the website][www] in plain language, an agent proposes them as a preview, and admins accept them into the site's repos.
+
+This repo is only HCCS's configuration. It pins make-it-so by commit, as a user rather than a fork ([make-it-so's "Deploying"][deploying]):
+
+```
+make-it-so.jsonc     the deployment: admins, the site, which paths the agent may edit, limits
+wrangler.jsonc       HCCS's Cloudflare settings only: account, route, mail sender, D1 and R2 names
+package.json         make-it-so, pinned by full commit SHA
+pnpm-workspace.yaml  the dependencies allowed to run install scripts
+```
+
+Nothing here is a credential. The Cloudflare API token lives in an uncommitted `.envrc` (mode 600), and the Worker's secrets are set on the Worker.
+
+## Use
+
+```bash
+pnpm install
+pnpm dev                     # http://localhost:4168; local secrets in .dev.vars (SESSION_SECRET, DEV_SIGNIN=1, DEV_MAIL=console)
+pnpm mis deploy --dry-run    # build everything; upload nothing (the sandbox image needs Docker: DOCKER_HOST=ssh://<host> if not local)
+pnpm mis deploy              # migrate both databases, build, upload; refuses uncommitted changes and placeholder database ids
+pnpm mis wr -- <args>        # wrangler, with this repo's .envrc and the merged Worker config
+```
+
+Everything `mis` generates goes in `.mis/`, which ignores itself.
+
+## Status
+
+Built and checked locally (`pnpm dev`, `pnpm mis deploy --dry-run`). Not yet deployed. Standing it up at mis.hccs.dev takes, in HCCS's Cloudflare account:
+
+1. An account-owned API token for this repo's `.envrc`, as make-it-so's README lists: Workers Scripts, D1, Workers R2 Storage, Containers and Cloudchamber edit, and Account Settings read, on the account; Workers Routes edit and Zone read on `hccs.dev`.
+2. The Workers Paid plan (for containers).
+3. `pnpm mis wr -- d1 create make-it-so-auth`, `pnpm mis wr -- d1 create make-it-so` (their ids replace the placeholders in `wrangler.jsonc`), and `pnpm mis wr -- r2 bucket create make-it-so-uploads`.
+4. Email Sending for `mis.hccs.dev`, so sign-in codes can go out.
+5. `pnpm mis deploy`, then `pnpm mis wr -- secret put SESSION_SECRET` (and `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`).
+
+Upgrading make-it-so is a one-line change to its SHA in `package.json`, then `pnpm install`.
+
+[make-it-so]: https://github.com/runsascoded/make-it-so
+[deploying]: https://github.com/runsascoded/make-it-so#deploying
+[www]: https://new.hccs.dev

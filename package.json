@@ -1,0 +1,13 @@
+{
+  "name": "hccs-mis",
+  "private": true,
+  "description": "Hudson County Complete Streets' make-it-so deployment",
+  "packageManager": "pnpm@10.18.1",
+  "scripts": {
+    "dev": "MIS_PORT=4168 mis dev",
+    "mis": "mis"
+  },
+  "dependencies": {
+    "make-it-so": "github:runsascoded/make-it-so#ca8b72d0e77b8b9ccf6d9404251dd35872bebdc7"
+  }
+}
