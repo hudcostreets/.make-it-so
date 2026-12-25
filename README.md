@@ -30,9 +30,9 @@ Everything `mkit` generates goes in `.mkit/`, which ignores itself.
 Built and checked locally (`pnpm dev`, `pnpm mkit deploy --dry-run`). Not yet deployed. Standing it up at edit.hccs.dev takes, in HCCS's Cloudflare account:
 
 1. ✅ An account-owned API token for this repo's `.envrc` ("hudcostreets/mis deploy"), as make-it-so's README lists: Workers Scripts, D1, Workers R2 Storage, Containers and Cloudchamber edit, and Account Settings read, on the account; Workers Routes edit and Zone read on `hccs.dev`.
-2. The Workers Paid plan (for containers).
+2. ✅ The Workers Paid plan (for containers): HCCS is on it.
 3. ✅ The D1 databases `make-it-so-auth` and `make-it-so` (ids in `wrangler.jsonc`) and the R2 bucket `make-it-so-uploads`, made with `pnpm mkit wr -- d1 create …` and `pnpm mkit wr -- r2 bucket create …`.
-4. Email Sending for `edit.hccs.dev`, so sign-in codes can go out.
+4. ✅ Email Sending for `edit.hccs.dev`, so sign-in codes can go out: its records (`cf-bounce.edit.hccs.dev`, `cf-bounce._domainkey.edit.hccs.dev`, `_dmarc.edit.hccs.dev`) are all under `edit.`. Sign-in is by emailed code, so members needn't have `@hudcostreets.org` addresses; an admin adds each one to the allowlist.
 5. `pnpm mkit deploy`, then `pnpm mkit wr -- secret put SESSION_SECRET` (and `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`).
 
 To upgrade make-it-so: change its SHA in `package.json`, `pnpm install`, then `pnpm exec mkit lock` (pins its dependencies to make-it-so's own lockfile, as `overrides` in `pnpm-workspace.yaml`) and `pnpm install` again. Commit all three files. `mkit deploy` refuses a dependency drift.
