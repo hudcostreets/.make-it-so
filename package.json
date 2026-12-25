@@ -4,10 +4,10 @@
   "description": "Hudson County Complete Streets' make-it-so deployment",
   "packageManager": "pnpm@10.18.1",
   "scripts": {
-    "dev": "MIS_PORT=4168 mis dev",
-    "mis": "mis"
+    "dev": "MKIT_PORT=4168 mkit dev",
+    "mkit": "mkit"
   },
   "dependencies": {
-    "make-it-so": "github:runsascoded/make-it-so#f2d2026a35fa6791a42493e75aca5c96c4c2ce4a"
+    "make-it-so": "github:runsascoded/make-it-so#6d67101b573d347f9b7d48c056fdabd3f19f852a"
   }
 }
