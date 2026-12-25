@@ -3,7 +3,7 @@
 {
   "org": "Hudson County Complete Streets",
   // The controller's own address (`wrangler.jsonc`'s route), for links in the email it sends.
-  "url": "https://mis.hccs.dev",
+  "url": "https://edit.hccs.dev",
   "admins": ["ryanw@hudcostreets.org"],
   "sites": {
     "www": {

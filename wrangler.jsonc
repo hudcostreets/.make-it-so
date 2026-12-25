@@ -5,12 +5,11 @@
 {
   // Pinned, so a shell set up for another org's account can't deploy there.
   "account_id": "2363642879f18d37d52dca114059937e",
-  // dev.hudcostreets.org or mis.hudcostreets.org once hudcostreets.org's DNS is on Cloudflare; both can sit here
-  // during the switch.
-  "routes": [{ "pattern": "mis.hccs.dev", "custom_domain": true }],
-  // Sign-in codes come from MAIL_FROM; mis.hccs.dev has to be onboarded for Email Sending first.
-  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["signin@mis.hccs.dev"] }],
-  "vars": { "MAIL_FROM": "make-it-so <signin@mis.hccs.dev>" },
+  // edit.hudcostreets.org once hudcostreets.org's DNS is on Cloudflare; both can sit here during the switch.
+  "routes": [{ "pattern": "edit.hccs.dev", "custom_domain": true }],
+  // Sign-in codes come from MAIL_FROM; edit.hccs.dev has to be onboarded for Email Sending first.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["signin@edit.hccs.dev"] }],
+  "vars": { "MAIL_FROM": "make-it-so <signin@edit.hccs.dev>" },
   // make-it-so's default names, spelled out so a change of default can't rename live databases. Created with
   // `mis wr -- d1 create …` (region ENAM).
   "d1_databases": [
