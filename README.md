@@ -29,9 +29,9 @@ Everything `mis` generates goes in `.mis/`, which ignores itself.
 
 Built and checked locally (`pnpm dev`, `pnpm mis deploy --dry-run`). Not yet deployed. Standing it up at mis.hccs.dev takes, in HCCS's Cloudflare account:
 
-1. An account-owned API token for this repo's `.envrc`, as make-it-so's README lists: Workers Scripts, D1, Workers R2 Storage, Containers and Cloudchamber edit, and Account Settings read, on the account; Workers Routes edit and Zone read on `hccs.dev`.
+1. ✅ An account-owned API token for this repo's `.envrc` ("hudcostreets/mis deploy"), as make-it-so's README lists: Workers Scripts, D1, Workers R2 Storage, Containers and Cloudchamber edit, and Account Settings read, on the account; Workers Routes edit and Zone read on `hccs.dev`.
 2. The Workers Paid plan (for containers).
-3. `pnpm mis wr -- d1 create make-it-so-auth`, `pnpm mis wr -- d1 create make-it-so` (their ids replace the placeholders in `wrangler.jsonc`), and `pnpm mis wr -- r2 bucket create make-it-so-uploads`.
+3. ✅ The D1 databases `make-it-so-auth` and `make-it-so` (ids in `wrangler.jsonc`) and the R2 bucket `make-it-so-uploads`, made with `pnpm mis wr -- d1 create …` and `pnpm mis wr -- r2 bucket create …`.
 4. Email Sending for `mis.hccs.dev`, so sign-in codes can go out.
 5. `pnpm mis deploy`, then `pnpm mis wr -- secret put SESSION_SECRET` (and `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`).
 

@@ -11,12 +11,12 @@
   // Sign-in codes come from MAIL_FROM; mis.hccs.dev has to be onboarded for Email Sending first.
   "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["signin@mis.hccs.dev"] }],
   "vars": { "MAIL_FROM": "make-it-so <signin@mis.hccs.dev>" },
-  // make-it-so's default names, spelled out so a change of default can't rename live databases. The ids are
-  // placeholders until `mis wr -- d1 create …`; `mis deploy` refuses them.
+  // make-it-so's default names, spelled out so a change of default can't rename live databases. Created with
+  // `mis wr -- d1 create …` (region ENAM).
   "d1_databases": [
     // @open-athena/auth: sessions, the allowlist, pending email codes, the access log
-    { "binding": "AUTH_DB", "database_name": "make-it-so-auth", "database_id": "00000000-0000-4000-8000-000000000001" },
-    { "binding": "DB", "database_name": "make-it-so", "database_id": "00000000-0000-4000-8000-000000000002" },
+    { "binding": "AUTH_DB", "database_name": "make-it-so-auth", "database_id": "ed8a9119-2c8a-4d53-859f-a650196e6b9b" },
+    { "binding": "DB", "database_name": "make-it-so", "database_id": "14da3501-55fc-4a43-9522-e9645dbdd7c0" },
   ],
   // Members' uploaded files; D1 has their records.
   "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "make-it-so-uploads" }],
