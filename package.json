@@ -1,5 +1,5 @@
 {
-  "name": "hccs-mis",
+  "name": "hccs-make-it-so",
   "private": true,
   "description": "Hudson County Complete Streets' make-it-so deployment",
   "packageManager": "pnpm@10.18.1",

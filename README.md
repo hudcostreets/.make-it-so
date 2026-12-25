@@ -1,4 +1,4 @@
-# hudcostreets/mis
+# hudcostreets/.make-it-so
 
 Hudson County Complete Streets' [make-it-so] deployment: members ask for changes to [the website][www] in plain language, an agent proposes them as a preview, and admins accept them into the site's repos.
 
