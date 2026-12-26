@@ -27,16 +27,22 @@ Everything `mkit` generates goes in `.mkit/`, which ignores itself.
 
 ## Status
 
-Built and checked locally (`pnpm dev`, `pnpm mkit deploy --dry-run`). Not yet deployed. Standing it up at edit.hccs.dev takes, in HCCS's Cloudflare account:
+Live at [edit.hccs.dev] since 2026-12-25. Standing it up took, in HCCS's Cloudflare account:
 
 1. ✅ An account-owned API token for this repo's `.envrc` ("hudcostreets/mis deploy"), as make-it-so's README lists: Workers Scripts, D1, Workers R2 Storage, Containers and Cloudchamber edit, and Account Settings read, on the account; Workers Routes edit and Zone read on `hccs.dev`.
 2. ✅ The Workers Paid plan (for containers): HCCS is on it.
 3. ✅ The D1 databases `make-it-so-auth` and `make-it-so` (ids in `wrangler.jsonc`) and the R2 bucket `make-it-so-uploads`, made with `pnpm mkit wr -- d1 create …` and `pnpm mkit wr -- r2 bucket create …`.
-4. ✅ Email Sending for `edit.hccs.dev`, so sign-in codes can go out: its records (`cf-bounce.edit.hccs.dev`, `cf-bounce._domainkey.edit.hccs.dev`, `_dmarc.edit.hccs.dev`) are all under `edit.`. Sign-in is by emailed code, so members needn't have `@hudcostreets.org` addresses; an admin adds each one to the allowlist.
-5. `pnpm mkit deploy`, then `pnpm mkit wr -- secret put SESSION_SECRET` (and `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`).
+4. ✅ Email Sending for `edit.hccs.dev`, so sign-in codes can go out: its records (`cf-bounce.edit.hccs.dev`, `cf-bounce._domainkey.edit.hccs.dev`, `_dmarc.edit.hccs.dev`) are all under `edit.`. Emailed codes let members without `@hudcostreets.org` addresses sign in (step 6 adds Google sign-in beside them); either way, an admin adds each member to the allowlist.
+5. ✅ `pnpm mkit deploy` (first: version `9165df4e`), then the Worker secrets, each piped to `pnpm mkit wr -- secret put <name>`:
+   - `SESSION_SECRET`: random, generated in place.
+   - `ANTHROPIC_API_KEY`: a stopgap key from Ryan's own Anthropic organization (`hccs-make-it-so`, expires 2027-12-25), until HCCS has its own.
+   - `GITHUB_TOKEN`: Ryan's fine-grained token "hccs make-it-so (edit.hccs.dev)", with Contents and Pull requests write on `hudcostreets/www-dev` only (expires 2027-12-27, the org's longest).
+6. "Sign in with HCCS" through [login.hccs.dev] (Google, `@hudcostreets.org` accounts), beside the emailed codes: `loginHost` in `make-it-so.jsonc` (make-it-so `63fa91a`+). Its client `hccs-edit` is registered on the broker (callback `https://edit.hccs.dev/auth/login/callback`; re-register for `edit.hudcostreets.org` after the DNS move), and `LOGIN_CLIENT_SECRET` went straight from `oa-client.mjs create` (in `hudcostreets/auth`) to the Worker, never printed. Rotate it the same way, with `oa-client.mjs rotate hccs-edit`. Not deployed yet.
 
 To upgrade make-it-so: change its SHA in `package.json`, `pnpm install`, then `pnpm exec mkit lock` (pins its dependencies to make-it-so's own lockfile, as `overrides` in `pnpm-workspace.yaml`) and `pnpm install` again. Commit all three files. `mkit deploy` refuses a dependency drift.
 
 [make-it-so]: https://github.com/runsascoded/make-it-so
 [deploying]: https://github.com/runsascoded/make-it-so#deploying
 [www]: https://new.hccs.dev
+[edit.hccs.dev]: https://edit.hccs.dev
+[login.hccs.dev]: https://login.hccs.dev
