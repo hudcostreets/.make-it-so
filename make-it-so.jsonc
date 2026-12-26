@@ -5,6 +5,9 @@
   // The controller's own address (`wrangler.jsonc`'s route), for links in the email it sends.
   "url": "https://edit.hccs.dev",
   "admins": ["ryanw@hudcostreets.org"],
+  // "Sign in with HCCS" through login.hccs.dev (Google, @hudcostreets.org accounts only); its client secret is the
+  // Worker secret `LOGIN_CLIENT_SECRET`. Emailed codes stay on beside it, for members without an HCCS account.
+  "loginHost": { "issuer": "https://login.hccs.dev", "clientId": "hccs-edit", "name": "HCCS", "emailCodes": true },
   "sites": {
     "www": {
       "name": "Hudson County Complete Streets website",

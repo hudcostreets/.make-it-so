@@ -8,6 +8,6 @@
     "mkit": "mkit"
   },
   "dependencies": {
-    "make-it-so": "github:runsascoded/make-it-so#6d67101b573d347f9b7d48c056fdabd3f19f852a"
+    "make-it-so": "github:runsascoded/make-it-so#bb4ba65850f4691771a9a93fb3c5af6370d6c8fe"
   }
 }
